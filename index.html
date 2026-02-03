@@ -20,7 +20,6 @@
 
         .container {
             text-align: center;
-            position: relative;
         }
 
         h1 {
@@ -29,8 +28,10 @@
         }
 
         .buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
             position: relative;
-            height: 120px;
         }
 
         .btn {
@@ -43,15 +44,16 @@
             cursor: pointer;
             font-weight: bold;
             text-decoration: none;
+            box-sizing: border-box;
+        }
+
+        #noBtn {
+            position: relative; /* start aligned */
+            transition: left 0.2s ease, top 0.2s ease; /* smooth movement */
         }
 
         .btn:hover {
             opacity: 0.85;
-        }
-
-        #noBtn {
-            position: absolute;
-            right: 0;
         }
     </style>
 </head>
@@ -63,17 +65,24 @@
             <a class="btn" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAANAAQov_V5UNkNWMEo4Szk5RkZUQlk5MTQzNUlaSFZFQy4u">
                 YES
             </a>
-
             <button class="btn" id="noBtn">NO</button>
         </div>
     </div>
 
     <script>
         const noBtn = document.getElementById("noBtn");
-
+        let locked = false;
         let disappearTimer = null;
 
         noBtn.addEventListener("mouseenter", () => {
+            if (!locked) {
+                // Lock size so it doesn't resize
+                const rect = noBtn.getBoundingClientRect();
+                noBtn.style.width = rect.width + "px";
+                noBtn.style.height = rect.height + "px";
+                locked = true;
+            }
+
             const maxX = window.innerWidth - noBtn.offsetWidth;
             const maxY = window.innerHeight - noBtn.offsetHeight;
 
